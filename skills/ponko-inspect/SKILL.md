@@ -7,7 +7,9 @@ Call `list_instances`, select the user's game, and use its `instance` id for all
 calls. Start with `instance_info` and `world_summary`. Read the connected tool
 schemas rather than assuming argument shapes from another engine version.
 When available, query `instance_capabilities` for the selected game before
-choosing tools; it reports supported modes, subsystems, and reflected schemas.
+choosing tools; it reports the mode, subsystems, tools that don't work and
+reflected types. Newer engines answer in short and take `about` for details,
+such as a component's fields.
 Use the [documentation map](https://github.com/ponkoengine/ponko/blob/main/book/src/SUMMARY.md) for engine API details.
 
 Use `list_resources` and `get_resource` for game-wide state. Use `entity_stats`
