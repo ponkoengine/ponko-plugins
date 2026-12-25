@@ -10,6 +10,10 @@ When available, query `instance_capabilities` for the selected game before
 choosing tools; it reports the mode, subsystems, tools that don't work and
 reflected types. Newer engines answer in short and take `about` for details,
 such as a component's fields.
+Newer engines also list open Ponko editors (`kind: "editor"`). Ask a game about
+what happens at run time, and the editor to change the levels of the project:
+the same entity and scene tools work on both, `open_editor` starts one, and
+`editor_batch` makes changes that belong together one step for **Undo**.
 Use the [documentation map](https://github.com/ponkoengine/ponko/blob/main/book/src/SUMMARY.md) for engine API details.
 
 Use `list_resources` and `get_resource` for game-wide state. Use `entity_stats`
