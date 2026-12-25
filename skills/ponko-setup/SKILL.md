@@ -3,8 +3,7 @@ name: ponko-setup
 description: Connect a coding agent to a local Ponko Engine game through ponko-mcp, or diagnose missing tools and empty game discovery.
 ---
 
-Use the plugin's configured MCP executable. Current Ponko uses `ponko-mcp`,
-while engine control variables and registry paths retain their legacy names.
+Use the plugin's configured MCP executable, `ponko-mcp`.
 Consult [Ponko documentation](https://github.com/ponkoengine/ponko/blob/main/book/src/SUMMARY.md) for the engine version
 in the user's project; the local checkout may predate the public main branch.
 
@@ -26,11 +25,11 @@ in the user's project; the local checkout may predate the public main branch.
    plugins may run from a cache directory. Do not infer the game from plugin cwd.
 
    ```sh
-   CRABBY_CONTROL=1 cargo run --release --example boids
+   PONKO_CONTROL=1 cargo run --release --example boids
    ```
 
    This example runs from an engine checkout. To start paused, add
-   `CRABBY_START_PAUSED=1`. `HEADLESS=1` works only for games that implement it.
+   `PONKO_START_PAUSED=1`. `HEADLESS=1` works only for games that implement it.
    `launch` enables control and defaults to a headless, paused release build.
 
 3. Select the intended game from discovery and pass its `instance` id in later
@@ -38,8 +37,8 @@ in the user's project; the local checkout may predate the public main branch.
    and `world_summary` before changing state.
 
 If a manually started game is invisible, check that server and game use the same
-OS user and registry (`CRABBY_INSTANCES_DIR`, otherwise `~/.crabby/instances` on
-Unix or `%LOCALAPPDATA%/crabby/instances` on Windows). The server communicates
+OS user and registry (`PONKO_INSTANCES_DIR`, otherwise `~/.ponko/instances` on
+Unix or `%LOCALAPPDATA%/ponko/instances` on Windows). The server communicates
 with local control endpoints; an ordinary cloud chat cannot reach this machine.
 
 For an observation session, launch the MCP server with `--read-only`. It hides
