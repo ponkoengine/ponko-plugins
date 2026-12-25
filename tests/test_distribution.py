@@ -38,7 +38,7 @@ class DistributionTests(unittest.TestCase):
         def capture(*args, **kwargs):
             self.assertNotIn("PONKO_TEST_MARKER", kwargs["env"],
                              "Smoke runner forwarded the parent environment")
-            self.assertIn("CRABBY_INSTANCES_DIR", kwargs["env"])
+            self.assertIn("PONKO_INSTANCES_DIR", kwargs["env"])
             raise Captured
         with patch.dict("os.environ", {"PONKO_TEST_MARKER": "1"}):
             with patch.object(smoke.subprocess, "run", side_effect=capture):

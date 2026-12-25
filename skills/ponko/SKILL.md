@@ -7,6 +7,12 @@ Ponko is a code-first Rust game engine with C and C++ bindings. Use the
 [documentation map](references/docs.md) to find the relevant guide and source
 examples before choosing an unfamiliar engine API.
 
+When the server has the tools `search_docs` and `read_docs`, use them first:
+they search the guide and the API reference of the engine version that the
+project in `cwd` uses, without a network or a running game. Ask for a name or
+in a few words for what is wanted, and read what they find before writing
+engine code. Pass the game's absolute project directory as `cwd`.
+
 For an existing game, inspect its Cargo manifest/lockfile or native dependency
 revision first. Prefer documentation and examples from that same engine
 revision; public `main` and latest API documentation may differ from the user's

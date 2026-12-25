@@ -7,8 +7,7 @@ and profile frame costs using Ponko's existing MCP server.
 
 One shared package provides the host-specific plugins. There is no provider API
 wrapper, API key, or extra service to run: your coding agent starts `ponko-mcp`
-over stdio. The MCP executable is `ponko-mcp`; engine control environment variables and
-registry paths retain their legacy `CRABBY_*` / `.crabby` names.
+over stdio.
 
 ## 1. Install the MCP executable
 
@@ -207,10 +206,10 @@ has its own config location and skill support; an MCP config alone adds tools.
 From an engine checkout, for example:
 
 ```sh
-CRABBY_CONTROL=1 cargo run --release --example boids
+PONKO_CONTROL=1 cargo run --release --example boids
 ```
 
-On PowerShell, use `$env:CRABBY_CONTROL = "1"` before `cargo run`. For your own
+On PowerShell, use `$env:PONKO_CONTROL = "1"` before `cargo run`. For your own
 game, enable its Ponko control endpoint in the same way. Then ask your agent:
 
 > Use Ponko to list running games and inspect my game's entities and resources.

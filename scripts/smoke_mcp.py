@@ -15,7 +15,7 @@ def check(binary, read_only):
     with tempfile.TemporaryDirectory(prefix="ponko-mcp-smoke-") as directory:
         env = {"HOME": directory, "LOCALAPPDATA": directory,
                "TMPDIR": directory, "TMP": directory, "TEMP": directory,
-               "CRABBY_INSTANCES_DIR": str(Path(directory) / "instances")}
+               "PONKO_INSTANCES_DIR": str(Path(directory) / "instances")}
         messages = [
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
                 "protocolVersion": "2024-11-05", "capabilities": {},
